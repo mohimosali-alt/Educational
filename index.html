@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduPlus | آموزش قدم به قدم تا موفقیت</title>
+<meta name="description" content="دوره‌های تخصصی و کاربردی با بهترین اساتید، به صورت آنلاین. برنامه‌نویسی، طراحی، هوش مصنوعی، بازاریابی و ...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#5b3fd0; --p-d:#3d2a9e; --p-dd:#231c5c; --p-l:#8b6cf0; --p-xl:#efeaff; --p-xxl:#f7f4ff;
+  --ink:#1e1a3f; --muted:#6c6a8a; --line:#e6e1f7; --gold:#f5b400; --bg:#fbfaff;
+  --r:20px; --shadow:0 10px 30px rgba(91,63,208,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--p-l);outline-offset:2px}
+.wrap{width:min(1200px,94%);margin-inline:auto}
+
+/* ---------- Header ---------- */
+.hero{position:relative;background:linear-gradient(135deg,#f3eeff 0%,#e8e0ff 55%,#f6f2ff 100%);overflow:hidden;border-radius:0 0 40px 40px}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;height:90%;background:radial-gradient(circle,#d9ccff 0%,transparent 70%);opacity:.7}
+.nav{position:relative;z-index:5;display:flex;align-items:center;gap:24px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{display:block;font-size:26px;font-weight:800;color:var(--p-d);line-height:1.1}
+.logo small{display:block;font-size:10px;color:var(--muted);direction:ltr}
+.menu{display:flex;align-items:center;gap:30px;margin-inline:auto 0;margin-inline-start:30px;list-style:none}
+.menu a{font-weight:500;font-size:15px;padding:8px 0;position:relative;display:flex;align-items:center;gap:4px;color:#3a3562}
+.menu a.active{color:var(--p);font-weight:700}
+.menu a.active::after{content:"";position:absolute;inset:auto 0 -6px 0;height:3px;border-radius:3px;background:var(--p)}
+.menu a:hover{color:var(--p)}
+.tools{margin-inline-start:auto;display:flex;gap:8px;background:#fff;padding:10px 18px;border-radius:20px;box-shadow:var(--shadow)}
+.tools button{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--p-dd);transition:.2s}
+.tools button:hover{background:var(--p-xl)}
+.tools .badge{position:absolute;top:0;inset-inline-end:0;background:var(--p);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:var(--shadow);place-items:center}
+.searchbar{display:none;position:relative;z-index:5;padding-bottom:10px}
+.searchbar.open{display:block}
+.searchbar input{width:100%;padding:14px 20px;border-radius:16px;border:2px solid var(--line);font:inherit;background:#fff}
+
+/* ---------- Hero ---------- */
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;min-height:430px;padding:20px 0 50px}
+.hero-text{padding-inline-start:20px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#e5ddff;color:var(--p-d);padding:6px 18px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.6vw,56px);font-weight:900;line-height:1.35;color:var(--p-dd);margin-bottom:14px}
+.hero h1 span{color:var(--p)}
+.hero p{font-size:clamp(15px,1.6vw,18px);color:#46406f;max-width:520px;margin-bottom:26px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:30px;font-weight:700;font-size:15px;transition:.2s}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 10px 22px rgba(91,63,208,.35)}
+.btn-p:hover{background:var(--p-d);transform:translateY(-2px)}
+.btn-o{border:1.5px solid #b9a9f3;color:var(--p-d);background:rgba(255,255,255,.6)}
+.btn-o:hover{background:#fff}
+.hero-art{position:relative;height:100%;min-height:360px}
+.hero-art svg{width:100%;height:auto;max-height:440px}
+.dots{position:absolute;z-index:3;inset-inline:0;bottom:16px;display:flex;justify-content:center;gap:8px}
+.dots button{width:9px;height:9px;border-radius:5px;background:#c9bdf3;transition:.3s}
+.dots button.on{width:30px;background:var(--p)}
+.slide{display:none;animation:fade .5s}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.float,.slide{animation:none}}
+
+/* ---------- Section heads ---------- */
+.sec{padding:34px 0 0}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-h h2{font-size:22px;font-weight:800;color:var(--p-dd)}
+.sec-h.u h2{border-bottom:3px solid var(--p);padding-bottom:2px}
+.sec-h svg{color:var(--p)}
+
+/* ---------- Categories ---------- */
+.cats{position:relative;background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cat-list{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1}
+.cat-list::-webkit-scrollbar{display:none}
+.cat{flex:0 0 140px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;background:linear-gradient(180deg,#faf8ff,#f2eeff);border:1px solid var(--line);font-size:13.5px;font-weight:600;transition:.2s}
+.cat:hover{transform:translateY(-4px);border-color:var(--p-l);box-shadow:var(--shadow)}
+.cat svg{width:48px;height:48px}
+.arrow{flex:0 0 38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 12px rgba(91,63,208,.12);color:var(--p-dd);transition:.2s}
+.arrow:hover{background:var(--p);color:#fff}
+
+/* ---------- Courses ---------- */
+.courses{display:grid;grid-template-columns:repeat(4,1fr) 270px;gap:18px;align-items:stretch}
+.card{background:#fff;border-radius:18px;padding:10px 10px 14px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(91,63,208,.18)}
+.thumb{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px}
+.thumb svg{width:100%;height:100%}
+.tag{position:absolute;top:8px;inset-inline-end:8px;background:#fff3cf;color:#9a6a00;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:8px;display:flex;gap:4px;align-items:center}
+.card h3{font-size:15px;font-weight:800;line-height:1.7;margin-bottom:6px;min-height:50px}
+.teacher{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.teacher svg{color:var(--p)}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.rate{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.rate small{color:var(--muted);font-weight:400}
+.price{font-weight:800;font-size:14.5px;color:var(--p-dd)}
+.price small{font-weight:500;color:var(--muted);font-size:11.5px}
+.add{width:38px;height:38px;border-radius:10px;background:var(--p);color:#fff;display:grid;place-items:center;transition:.2s}
+.add:hover{background:var(--p-d);transform:scale(1.08)}
+.add.done{background:#1fa67a}
+.promo{background:linear-gradient(160deg,#8a63f0,#5b3fd0 55%,#4a34b8);border-radius:22px;color:#fff;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden;order:-1}
+.promo::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);inset:auto auto -60px -60px}
+.promo h3{font-size:21px;line-height:1.8;font-weight:800;text-align:start}
+.promo .btn{background:#fff;color:var(--p-d);justify-content:center;padding:11px 18px;font-size:14px;position:relative;z-index:2}
+.promo .btn:hover{transform:translateY(-2px)}
+.promo svg{width:150px;margin-inline:auto 0}
+
+/* ---------- Why + features ---------- */
+.why-grid{display:grid;grid-template-columns:1.05fr .85fr 1.6fr;gap:18px;align-items:stretch}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;order:3}
+.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;font-size:13px;font-weight:600;box-shadow:var(--shadow);line-height:1.7;transition:.2s}
+.feat:hover{transform:translateY(-4px)}
+.feat i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--p-xl);margin:0 auto 10px;color:var(--p)}
+.why{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.why h3{font-size:21px;font-weight:800;color:var(--p-dd);margin-bottom:8px}
+.why p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.art-cap{border-radius:22px;background:linear-gradient(160deg,#efe8ff,#dccfff);display:grid;place-items:center;padding:14px;border:1px solid var(--line)}
+.art-cap svg{width:100%;max-width:260px}
+
+/* ---------- Stats + testimonials ---------- */
+.proof{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:16px;padding-bottom:40px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;box-shadow:var(--shadow)}
+.stat i{display:grid;place-items:center;font-style:normal;font-size:26px;margin-bottom:2px}
+.stat b{display:block;font-size:26px;font-weight:900;color:var(--p-dd);direction:ltr}
+.stat span{font-size:13px;color:var(--muted);font-weight:500}
+.testi{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 24px;box-shadow:var(--shadow);position:relative}
+.testi-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.testi-h h2{font-size:20px;font-weight:800;color:var(--p-dd)}
+.t-body{display:flex;align-items:center;gap:16px}
+.t-slide{display:none;align-items:center;gap:16px;flex:1;animation:fade .5s}
+.t-slide.on{display:flex}
+.avatar{flex:0 0 66px;height:66px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--p-xl)}
+.t-slide p{font-size:13.5px;color:#4a4670}
+.t-slide strong{display:block;font-size:14px;color:var(--p-dd);margin-top:4px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+
+/* ---------- Footer ---------- */
+footer{background:linear-gradient(180deg,#2a2070,var(--p-dd));color:#e9e4ff;border-radius:40px 40px 0 0;margin-top:10px;position:relative}
+.foot{display:flex;align-items:center;gap:20px;padding:34px 0 22px;flex-wrap:wrap}
+.foot .logo b{color:#fff}.foot .logo small{color:#b9afe6}
+.fnav{display:flex;gap:26px;list-style:none;margin-inline-start:auto;flex-wrap:wrap;font-size:14px}
+.fnav a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:12px;margin:0 auto}
+.soc a{width:46px;height:46px;border-radius:50%;border:1.5px solid #8574d6;display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:#fff;color:var(--p-dd);transform:translateY(-3px)}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:14px 0 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#b9afe6}
+.copy b{color:#c9bdf3;font-weight:600}
+.toast{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:var(--p-dd);color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(120px);transition:.35s;z-index:99}
+.toast.show{transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .promo{grid-column:1/-1;flex-direction:row;align-items:center;order:-1}
+  .promo svg{width:110px;margin:0}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .feats{grid-column:1/-1;order:-1}
+  .proof{grid-template-columns:repeat(3,1fr)}
+  .testi{grid-column:1/-1}
+  .menu{gap:18px}
+}
+@media (max-width:860px){
+  .burger{display:grid}
+  .menu{position:fixed;inset:0 0 0 auto;width:min(300px,82%);background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:80px 20px 20px;margin:0;box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(110%);transition:.3s;z-index:50}
+  .menu.open{transform:none}
+  .menu a{padding:14px 6px;border-bottom:1px solid var(--line)}
+  .menu a.active::after{display:none}
+  .nav{gap:12px}
+  .tools{padding:6px 10px;margin-inline-start:auto}
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding-bottom:60px}
+  .hero-text{padding:0;order:1}
+  .hero p{margin-inline:auto}
+  .btns{justify-content:center}
+  .hero-art{min-height:0;order:0;max-width:420px;margin-inline:auto}
+  .pill{font-size:12px}
+}
+@media (max-width:620px){
+  .courses{grid-template-columns:1fr}
+  .promo{flex-direction:column;align-items:flex-start}
+  .why-grid{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .proof{grid-template-columns:1fr}
+  .stat{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px}
+  .t-slide{flex-direction:column;text-align:center}
+  .foot{flex-direction:column;text-align:center}
+  .fnav{margin:0;justify-content:center}
+  .soc{margin:0}
+  .copy{justify-content:center;text-align:center}
+  .cat{flex-basis:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-user2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21v-7a8 8 0 018-8v3a5 5 0 00-5 5h5v7zm11 0v-7a8 8 0 018-8v3a5 5 0 00-5 5h5v7z" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#e09b00"/></symbol>
+    <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cf0"/><stop offset="1" stop-color="#4a34b8"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#home" class="logo" aria-label="EduPlus">
+        <svg width="48" height="48" viewBox="0 0 64 64"><path d="M32 6L4 20l28 14 28-14z" fill="url(#gp)"/><path d="M14 28v12c0 6 8 11 18 11s18-5 18-11V28L32 36z" fill="#3d2a9e"/><path d="M32 40v-9M26 36l6 3 6-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M56 22v14" stroke="#f5b400" stroke-width="2.5"/><circle cx="56" cy="38" r="3" fill="#f5b400"/></svg>
+        <span><b>EduPlus</b><small>Learn · Grow · Succeed</small></span>
+      </a>
+      <button class="burger" id="burger" aria-label="منو" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#3d2a9e" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <ul class="menu" id="menu">
+        <li><a href="#home" class="active">صفحه اصلی</a></li>
+        <li><a href="#courses">دوره‌ها <svg width="14" height="14"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#cats">اساتید <svg width="14" height="14"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#blog">وبلاگ</a></li>
+        <li><a href="#why">درباره ما</a></li>
+        <li><a href="#contact">تماس با ما</a></li>
+      </ul>
+      <div class="tools">
+        <button id="sbtn" aria-label="جستجو"><svg width="24" height="24"><use href="#i-search"/></svg></button>
+        <button aria-label="سبد خرید"><svg width="24" height="24"><use href="#i-cart"/></svg><span class="badge" id="cartN">0</span></button>
+        <button aria-label="حساب کاربری"><svg width="24" height="24"><use href="#i-user"/></svg></button>
+      </div>
+    </nav>
+    <div class="searchbar" id="sbar"><input type="search" placeholder="دنبال چه دوره‌ای هستید؟ (مثلاً پایتون)" aria-label="جستجوی دوره"></div>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="pill"><svg width="20" height="20" style="color:#f5b400"><use href="#i-star"/></svg>آموزش، قدم به قدم تا موفقیت</span>
+        <h1><span>EduPlus</span> با<br>آینده‌ات رو بساز!</h1>
+        <p>دوره‌های تخصصی و کاربردی، با بهترین اساتید و به صورت آنلاین، در دسترس شماست.</p>
+        <div class="btns">
+          <a href="#courses" class="btn btn-p"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M10 8l5 4-5 4z" fill="#5b3fd0"/></svg>مشاهده دوره‌ها</a>
+          <a href="#why" class="btn btn-o"><svg width="14" height="14"><use href="#i-left"/></svg>بیشتر بدانید</a>
+        </div>
+      </div>
+
+      <!-- Illustration: student with headphones, laptop, cat, books -->
+      <div class="hero-art">
+        <svg viewBox="0 0 620 440" role="img" aria-label="دانشجو در حال یادگیری آنلاین">
+          <!-- shelf -->
+          <rect x="10" y="20" width="150" height="300" rx="10" fill="#e4dbff"/>
+          <g>
+            <rect x="22" y="40" width="14" height="60" fill="#7a5ce0"/><rect x="38" y="48" width="12" height="52" fill="#b9a5f7"/><rect x="52" y="36" width="16" height="64" fill="#5b3fd0"/><rect x="70" y="52" width="12" height="48" fill="#9d85f2"/>
+            <rect x="22" y="140" width="16" height="60" fill="#5b3fd0"/><rect x="40" y="150" width="12" height="50" fill="#c8b9f8"/><rect x="54" y="138" width="14" height="62" fill="#8b6cf0"/>
+            <path d="M100 100c-12-34 10-50 22-24 8-18 30-8 14 24z" fill="#4fb086"/><rect x="104" y="96" width="30" height="26" rx="5" fill="#fff"/>
+          </g>
+          <!-- lamp bulb -->
+          <g class="float" transform="translate(300 30)"><circle cx="30" cy="30" r="22" fill="#fff6c8" stroke="#2b2260" stroke-width="3"/><path d="M22 52h16v10H22z" fill="#8b6cf0" stroke="#2b2260" stroke-width="3"/><path d="M30 -8v-12M-6 6l-10-8M66 6l10-8M-12 32h-12M72 32h12" stroke="#2b2260" stroke-width="3" stroke-linecap="round"/></g>
+          <!-- paper plane -->
+          <g class="float" transform="translate(420 70)"><path d="M0 30L90 0 60 60 40 38z" fill="#fff" stroke="#2b2260" stroke-width="3" stroke-linejoin="round"/><path d="M40 38L90 0" stroke="#2b2260" stroke-width="3"/></g>
+          <!-- desk -->
+          <rect x="0" y="360" width="620" height="80" rx="14" fill="#f4efff"/>
+          <!-- books stack -->
+          <g><rect x="10" y="342" width="190" height="24" rx="4" fill="#c9b8f7"/><rect x="24" y="320" width="170" height="22" rx="4" fill="#fff" stroke="#c9b8f7" stroke-width="2"/><rect x="18" y="300" width="176" height="20" rx="4" fill="#5b3fd0"/></g>
+          <!-- person -->
+          <path d="M120 400c0-60 40-95 100-95s100 35 100 95z" fill="#7a5ce0"/>
+          <path d="M165 305c10 30 50 30 60 0z" fill="#6847d6"/>
+          <path d="M140 240c0-70 30-110 85-110s85 40 85 110c0 40-10 70-30 100H165c-20-30-25-60-25-100z" fill="#3a2418"/>
+          <ellipse cx="225" cy="232" rx="52" ry="64" fill="#ffe3d2"/>
+          <path d="M175 200c10-30 40-46 74-34 22 8 30 24 30 40-20-22-55-28-104-6z" fill="#3a2418"/>
+          <ellipse cx="205" cy="236" rx="5" ry="7" fill="#2b2260"/><ellipse cx="246" cy="236" rx="5" ry="7" fill="#2b2260"/>
+          <circle cx="194" cy="256" r="9" fill="#ffb7b0" opacity=".6"/><circle cx="258" cy="256" r="9" fill="#ffb7b0" opacity=".6"/>
+          <path d="M215 262q10 8 20 0" stroke="#c0605a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- headphones -->
+          <path d="M170 215c0-45 20-72 56-72s56 27 56 72" fill="none" stroke="#e8e2ff" stroke-width="10" stroke-linecap="round"/>
+          <rect x="156" y="205" width="26" height="52" rx="13" fill="#fff" stroke="#c8b9f8" stroke-width="3"/><rect x="268" y="205" width="26" height="52" rx="13" fill="#fff" stroke="#c8b9f8" stroke-width="3"/>
+          <circle cx="169" cy="231" r="7" fill="#5b3fd0"/><circle cx="281" cy="231" r="7" fill="#5b3fd0"/>
+          <!-- hand on cheek -->
+          <ellipse cx="300" cy="290" rx="26" ry="20" fill="#ffe3d2"/>
+          <!-- laptop -->
+          <path d="M290 392l30-120 250-10 20 130z" fill="#2f2a55"/>
+          <path d="M300 385l24-105 235-8 14 112z" fill="#3b3470"/>
+          <g transform="translate(430 330)"><path d="M0-16l16 6v22l-16-6-16 6v-22z" fill="none" stroke="#c8b9f8" stroke-width="3" stroke-linejoin="round"/></g>
+          <path d="M270 395h340l-8 12H280z" fill="#1f1a42"/>
+          <!-- mug -->
+          <g><rect x="530" y="268" width="0" height="0"/></g>
+          <!-- cat -->
+          <g><ellipse cx="190" cy="388" rx="70" ry="26" fill="#fff"/><circle cx="140" cy="378" r="22" fill="#fff"/><path d="M126 362l4-14 10 8zM150 358l8-12 4 14z" fill="#fff"/><path d="M130 380q5 4 10 0M144 380q5 4 10 0" stroke="#2b2260" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="142" cy="388" r="3" fill="#f5a3b4"/></g>
+          <!-- mug on desk -->
+          <g transform="translate(560 320)"><rect x="0" y="0" width="52" height="62" rx="8" fill="#fff" stroke="#c8b9f8" stroke-width="3"/><path d="M52 14c18 0 18 30 0 30" fill="none" stroke="#c8b9f8" stroke-width="5"/><path d="M26 18l-10 6 10 5 10-5z" fill="#5b3fd0"/></g>
+          <!-- plant right -->
+          <g transform="translate(580 270)"><path d="M10 80c-20-20-20-50 0-70 20 20 20 50 0 70z" fill="#4fb086"/><rect x="-6" y="70" width="40" height="30" rx="6" fill="#fff" stroke="#c8b9f8" stroke-width="3"/></g>
+        </svg>
+        <!-- cap -->
+        <svg style="position:absolute;top:-6px;inset-inline-end:-10px;width:150px" viewBox="0 0 150 110" aria-hidden="true" class="float"><path d="M75 6L6 36l69 30 69-30z" fill="#2b2260"/><path d="M34 54v26c0 10 18 20 41 20s41-10 41-20V54L75 68z" fill="#3d2a9e"/><path d="M138 38v36" stroke="#f5b400" stroke-width="4"/><path d="M130 74h16l-4 22h-8z" fill="#f5b400"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="dots" id="dots" role="tablist" aria-label="اسلایدها"><button class="on" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button><button aria-label="اسلاید ۳"></button><button aria-label="اسلاید ۴"></button></div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= CATEGORIES ================= -->
+<section class="sec" id="cats">
+  <div class="sec-h u"><h2>دسته‌بندی دوره‌ها</h2></div>
+  <div class="cats">
+    <button class="arrow" id="catR" aria-label="بعدی"><svg width="20" height="20"><use href="#i-right"/></svg></button>
+    <div class="cat-list" id="catList">
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="#2f2a55"/><rect x="9" y="12" width="30" height="18" rx="1" fill="#6847d6"/><path d="M19 16l-5 5 5 5M29 16l5 5-5 5M26 14l-4 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 36h44l-4 5H6z" fill="#8b6cf0"/></svg>برنامه‌نویسی</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><path d="M24 5C12 5 4 14 4 24c0 8 6 10 10 10 4 0 4 4 6 7 3 4 12 2 18-4 8-8 8-18 4-24-4-6-10-8-18-8z" fill="#f4b46a"/><circle cx="15" cy="20" r="3.5" fill="#e0475b"/><circle cx="24" cy="14" r="3.5" fill="#5b3fd0"/><circle cx="34" cy="19" r="3.5" fill="#2fb27a"/><circle cx="14" cy="30" r="3.5" fill="#fff"/><path d="M30 44l12-26" stroke="#5b3fd0" stroke-width="3" stroke-linecap="round"/></svg>طراحی گرافیک</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><rect x="7" y="28" width="7" height="14" fill="#8b6cf0"/><rect x="18" y="22" width="7" height="20" fill="#6847d6"/><rect x="29" y="14" width="7" height="28" fill="#5b3fd0"/><path d="M6 24l11-9 8 5 16-14" stroke="#e0475b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 6h9v9z" fill="#e0475b"/></svg>بازاریابی دیجیتال</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="#6847d6"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#2f2a55"/><path d="M21 27v-6l3 4 3-4v6" stroke="#c8b9f8" stroke-width="1.8" fill="none"/><path d="M16 6v6M24 6v6M32 6v6M16 36v6M24 36v6M32 36v6M6 16h6M6 24h6M6 32h6M36 16h6M36 24h6M36 32h6" stroke="#5b3fd0" stroke-width="2.5" stroke-linecap="round"/></svg>هوش مصنوعی</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="28" rx="6" fill="#2f2a55"/><path d="M14 12l3-5h14l3 5z" fill="#4a4380"/><circle cx="24" cy="26" r="10" fill="#8dd0ff"/><circle cx="24" cy="26" r="6" fill="#3d7fd0"/><circle cx="21" cy="23" r="2" fill="#fff"/><circle cx="38" cy="18" r="2" fill="#e0475b"/></svg>عکاسی و فیلمبرداری</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#4a7de0"/><path d="M12 14c6 0 4 8 10 8s0 8 6 10-2 8-2 8M30 7c-2 6 6 6 10 10" fill="none" stroke="#6fd3a2" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2f2a55" stroke-width="2.5"/></svg>زبان‌های خارجی</a>
+      <a href="#courses" class="cat"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="15" height="15" rx="4" fill="#6847d6"/><rect x="27" y="6" width="15" height="15" rx="4" fill="#8b6cf0"/><rect x="6" y="27" width="15" height="15" rx="4" fill="#8b6cf0"/><rect x="27" y="27" width="15" height="15" rx="4" fill="#5b3fd0"/></svg>همه دسته‌ها</a>
+    </div>
+    <button class="arrow" id="catL" aria-label="قبلی"><svg width="20" height="20"><use href="#i-left"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section class="sec" id="courses">
+  <div class="sec-h" style="justify-content:flex-start"><svg width="28" height="28"><use href="#i-star"/></svg><h2>محبوب‌ترین دوره‌ها</h2></div>
+  <div class="courses">
+
+    <aside class="promo">
+      <div>
+        <svg viewBox="0 0 160 130" aria-hidden="true"><path d="M50 8h60v34c0 22-14 36-30 36S50 64 50 42z" fill="#f5c542"/><path d="M50 18H30c0 20 8 30 22 32M110 18h20c0 20-8 30-22 32" fill="none" stroke="#f5c542" stroke-width="7"/><rect x="72" y="76" width="16" height="16" fill="#e09b00"/><rect x="54" y="92" width="52" height="12" rx="3" fill="#f5c542"/><rect x="20" y="108" width="120" height="16" rx="3" fill="#fff"/><rect x="30" y="94" width="100" height="14" rx="3" fill="#c9b8f7"/><path d="M80 24l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#fff4cc"/></svg>
+        <h3>با یادگیری مهارت‌های جدید یک قدم جلوتر باش!</h3>
+      </div>
+      <a href="#" class="btn"><svg width="14" height="14"><use href="#i-left"/></svg>همین حالا شروع کنید</a>
+    </aside>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1250"/><stop offset="1" stop-color="#4a2fb8"/></linearGradient></defs><rect width="320" height="180" fill="url(#t1)"/><g stroke="#6fa3ff" stroke-width="1.5" opacity=".6"><path d="M200 30l40 40-30 50M240 70l50 10M210 120l60 20M200 30l60-10"/></g><g fill="#6fa3ff"><circle cx="200" cy="30" r="4"/><circle cx="240" cy="70" r="4"/><circle cx="210" cy="120" r="4"/><circle cx="290" cy="80" r="4"/><circle cx="270" cy="140" r="4"/></g><ellipse cx="130" cy="110" rx="46" ry="52" fill="#e9eefc"/><rect x="104" y="96" width="52" height="16" rx="8" fill="#2f4bd0"/><circle cx="122" cy="104" r="4" fill="#9ff"/><circle cx="140" cy="104" r="4" fill="#9ff"/><path d="M70 180c0-30 25-45 60-45s60 15 60 45z" fill="#cfd8f5"/></svg>
+        <span class="tag"><svg width="14" height="14"><use href="#i-crown"/></svg>پرفروش</span>
+      </div>
+      <h3>دوره هوش مصنوعی از صفر تا پیشرفته</h3>
+      <div class="teacher"><svg width="18" height="18"><use href="#i-user2"/></svg>مدرس: دکتر موسوی</div>
+      <div class="meta">
+        <div class="price">۱,۴۹۰,۰۰۰ <small>تومان</small></div>
+        <div class="rate">۴.۹ <svg width="16" height="16" style="color:var(--gold)"><use href="#i-star"/></svg><small>(۱۲K)</small></div>
+        <button class="add" data-t="هوش مصنوعی" aria-label="افزودن به سبد"><svg width="20" height="20"><use href="#i-cart"/></svg></button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b4d"/><stop offset="1" stop-color="#1c3f9a"/></linearGradient></defs><rect width="320" height="180" fill="url(#t2)"/><g fill="#5fa0ff" opacity=".35" font-family="monospace" font-size="10"><text x="200" y="30">def train(model):</text><text x="200" y="46">  for x in data:</text><text x="200" y="62">    loss = fit(x)</text><text x="200" y="110">print("Hello")</text><text x="200" y="126">import numpy</text></g><path d="M95 40c-26 0-26 14-26 26h40v8H62c-20 0-28 12-28 30 0 18 8 30 28 30h12v-14c0-14 12-24 26-24h30c12 0 20-8 20-20V66c0-18-14-26-55-26z" fill="#3b78c4"/><path d="M125 160c26 0 26-14 26-26h-40v-8h47c20 0 28-12 28-30 0-18-8-30-28-30h-12v14c0 14-12 24-26 24H90c-12 0-20 8-20 20v22c0 18 14 26 55 26z" fill="#ffd24a"/><circle cx="88" cy="56" r="5" fill="#fff"/><circle cx="132" cy="144" r="5" fill="#fff"/></svg>
+      </div>
+      <h3>پایتون کاربردی و پروژه‌محور</h3>
+      <div class="teacher"><svg width="18" height="18"><use href="#i-user2"/></svg>مدرس: مهندس اصمی</div>
+      <div class="meta">
+        <div class="price">۱,۷۹۰,۰۰۰ <small>تومان</small></div>
+        <div class="rate">۴.۸ <svg width="16" height="16" style="color:var(--gold)"><use href="#i-star"/></svg><small>(۸K)</small></div>
+        <button class="add" data-t="پایتون" aria-label="افزودن به سبد"><svg width="20" height="20"><use href="#i-cart"/></svg></button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e6ff"/><stop offset="1" stop-color="#8aa8f5"/></linearGradient></defs><rect width="320" height="180" fill="url(#t3)"/><rect x="40" y="26" width="170" height="108" rx="8" fill="#1d2455"/><rect x="48" y="34" width="154" height="92" rx="3" fill="#fff"/><rect x="48" y="34" width="154" height="16" fill="#5b3fd0"/><rect x="58" y="60" width="60" height="8" rx="3" fill="#c9b8f7"/><rect x="58" y="74" width="90" height="26" rx="4" fill="#efeaff"/><rect x="154" y="60" width="38" height="40" rx="4" fill="#ffd24a"/><rect x="90" y="134" width="70" height="10" fill="#1d2455"/><rect x="190" y="70" width="86" height="64" rx="8" fill="#1d2455"/><rect x="195" y="76" width="76" height="52" rx="3" fill="#fff"/><rect x="200" y="82" width="40" height="8" rx="3" fill="#8b6cf0"/><rect x="200" y="96" width="66" height="26" rx="3" fill="#efeaff"/><rect x="262" y="98" width="38" height="58" rx="7" fill="#1d2455"/><rect x="265" y="103" width="32" height="48" rx="3" fill="#fff"/><rect x="268" y="108" width="26" height="10" fill="#5b3fd0"/></svg>
+      </div>
+      <h3>طراحی سایت حرفه‌ای با وردپرس</h3>
+      <div class="teacher"><svg width="18" height="18"><use href="#i-user2"/></svg>مدرس: مهندس کریمی</div>
+      <div class="meta">
+        <div class="price">۱,۵۹۰,۰۰۰ <small>تومان</small></div>
+        <div class="rate">۴.۷ <svg width="16" height="16" style="color:var(--gold)"><use href="#i-star"/></svg><small>(۶K)</small></div>
+        <button class="add" data-t="وردپرس" aria-label="افزودن به سبد"><svg width="20" height="20"><use href="#i-cart"/></svg></button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151a5e"/><stop offset="1" stop-color="#7b3fe0"/></linearGradient></defs><rect width="320" height="180" fill="url(#t4)"/><path d="M60 140L90 40h200l-30 100z" fill="#0b0f3a"/><path d="M75 132L100 48h180l-24 84z" fill="#241d78"/><path d="M110 120c30-60 70-60 100-20s50 20 60-30" fill="none" stroke="#ff7ad9" stroke-width="5" stroke-linecap="round"/><circle cx="210" cy="86" r="26" fill="#6fe0ff" opacity=".8"/><path d="M40 150h240" stroke="#c9b8f7" stroke-width="4"/><g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="260" cy="24" r="2"/><circle cx="300" cy="120" r="2"/></g></svg>
+      </div>
+      <h3>فتوشاپ پیشرفته و حرفه‌ای</h3>
+      <div class="teacher"><svg width="18" height="18"><use href="#i-user2"/></svg>مدرس: استاد رضایی</div>
+      <div class="meta">
+        <div class="price">۱,۴۹۰,۰۰۰ <small>تومان</small></div>
+        <div class="rate">۴.۸ <svg width="16" height="16" style="color:var(--gold)"><use href="#i-star"/></svg><small>(۷K)</small></div>
+        <button class="add" data-t="فتوشاپ" aria-label="افزودن به سبد"><svg width="20" height="20"><use href="#i-cart"/></svg></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WHY EDUPLUS ================= -->
+<section class="sec" id="why">
+  <div class="why-grid">
+    <div class="feats">
+      <div class="feat"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.500 12l2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>ضمانت بازگشت وجه<br>تا ۷ روز</div>
+      <div class="feat"><i><svg width="34" height="34"><use href="#i-play"/></svg></i>دسترسی دائمی<br>به دوره‌ها</div>
+      <div class="feat"><i><svg width="34" height="34" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="17" r="3" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg></i>مدرک معتبر<br>قابل استعلام</div>
+      <div class="feat"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="4" height="7" rx="2" fill="currentColor"/><rect x="17" y="13" width="4" height="7" rx="2" fill="currentColor"/><path d="M19 20c0 2-3 2-6 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></i>پشتیبانی ۲۴/۷<br>و پاسخگویی سریع</div>
+    </div>
+
+    <div class="art-cap">
+      <svg viewBox="0 0 260 200" aria-hidden="true"><path d="M60 150c-30-10-40-50-25-80 20 10 35 40 25 80zM200 150c30-10 40-50 25-80-20 10-35 40-25 80z" fill="#a98cf5" opacity=".8"/><rect x="40" y="150" width="180" height="22" rx="4" fill="#5b3fd0"/><rect x="50" y="130" width="160" height="22" rx="4" fill="#fff"/><rect x="44" y="112" width="170" height="20" rx="4" fill="#8b6cf0"/><path d="M130 24L40 64l90 38 90-38z" fill="#2b2260"/><path d="M76 86v26c0 8 24 16 54 16s54-8 54-16V86l-54 22z" fill="#3d2a9e"/><path d="M216 66v34" stroke="#f5b400" stroke-width="4"/><path d="M208 100h16l-4 20h-8z" fill="#f5b400"/></svg>
+    </div>
+
+    <div class="why">
+      <h3>چرا EduPlus؟</h3>
+      <p>ما در EduPlus باور داریم که آموزش، کلید موفقیت در دنیای امروز است. با دوره‌های باکیفیت، پشتیبانی حرفه‌ای و دسترسی آسان، به شما کمک می‌کنیم مهارت‌های جدید یاد بگیرید و در مسیر پیشرفت قدم بردارید.</p>
+      <a href="#" class="btn btn-p" style="padding:9px 20px;font-size:13.5px"><svg width="14" height="14"><use href="#i-left"/></svg>درباره ما بیشتر بدانید</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS + STATS ================= -->
+<section class="sec" id="blog">
+  <div class="proof">
+    <div class="testi">
+      <div class="testi-h"><svg width="26" height="26" style="color:var(--p-l)"><use href="#i-quote"/></svg><h2>نظرات دانشجویان</h2></div>
+      <div class="t-body">
+        <button class="arrow" id="tR" aria-label="قبلی"><svg width="20" height="20"><use href="#i-right"/></svg></button>
+        <div style="flex:1;min-width:0" id="tList">
+          <div class="t-slide on"><div class="avatar"><svg viewBox="0 0 66 66"><rect width="66" height="66" fill="#efeaff"/><path d="M12 66c0-18 10-24 21-24s21 6 21 24z" fill="#7a5ce0"/><ellipse cx="33" cy="28" rx="13" ry="15" fill="#ffe3d2"/><path d="M18 28c-2-16 8-22 16-22s18 6 14 22c-4-10-10-12-15-12s-11 2-15 12z" fill="#3a2418"/></svg></div><div><p>دوره‌های EduPlus فوق‌العاده هستن! توضیحات خیلی روان و پشتیبانی عالی دارن. واقعاً ممنونم از تیم خوبتون ❤️</p><span class="stars">★★★★★</span><strong>سارا محمدی</strong></div></div>
+          <div class="t-slide"><div class="avatar"><svg viewBox="0 0 66 66"><rect width="66" height="66" fill="#e6f4ff"/><path d="M12 66c0-18 10-24 21-24s21 6 21 24z" fill="#3d7fd0"/><ellipse cx="33" cy="28" rx="13" ry="15" fill="#f6d5bd"/><path d="M19 24c2-12 8-15 15-15s12 4 14 15c-6-5-10-6-14-6s-10 1-15 6z" fill="#222"/></svg></div><div><p>با دوره پایتون تونستم توی سه ماه اولین پروژه‌ام رو بسازم. تمرین‌های پروژه‌محور دقیقاً چیزی بود که لازم داشتم.</p><span class="stars">★★★★★</span><strong>امیرحسین کاظمی</strong></div></div>
+          <div class="t-slide"><div class="avatar"><svg viewBox="0 0 66 66"><rect width="66" height="66" fill="#fff0f4"/><path d="M12 66c0-18 10-24 21-24s21 6 21 24z" fill="#e0475b"/><ellipse cx="33" cy="28" rx="13" ry="15" fill="#ffe3d2"/><path d="M17 30c-4-20 6-26 16-26s20 6 16 26c-2-12-8-16-16-16s-14 4-16 16z" fill="#6b3b1d"/></svg></div><div><p>مدرک معتبر و قابل استعلامش برای رزومه‌ام خیلی کمک کرد. حتماً دوره‌های بعدی رو هم از اینجا می‌گیرم.</p><span class="stars">★★★★☆</span><strong>نرگس احمدی</strong></div></div>
+        </div>
+        <button class="arrow" id="tL" aria-label="بعدی"><svg width="20" height="20"><use href="#i-left"/></svg></button>
+      </div>
+    </div>
+    <div class="stat"><i>😊</i><b>+98%</b><span>رضایت کاربران</span></div>
+    <div class="stat"><i>🏆</i><b>+1000</b><span>دوره آموزشی</span></div>
+    <div class="stat"><i>👥</i><b>+500K</b><span>دانشجوی فعال</span></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <a href="#home" class="logo">
+        <svg width="48" height="48" viewBox="0 0 64 64"><path d="M32 6L4 20l28 14 28-14z" fill="#a98cf5"/><path d="M14 28v12c0 6 8 11 18 11s18-5 18-11V28L32 36z" fill="#6847d6"/><path d="M56 22v14" stroke="#f5b400" stroke-width="2.5"/><circle cx="56" cy="38" r="3" fill="#f5b400"/></svg>
+        <span><b>EduPlus</b><small>Learn · Grow · Succeed</small></span>
+      </a>
+      <div class="soc">
+        <a href="#" aria-label="تلگرام"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="اینستاگرام"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="یوتیوب"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#231c5c"/></svg></a>
+        <a href="#" aria-label="لینکدین"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.200"/><path d="M10 9h4v2c1-2 6-3 6 3v7h-4v-6c0-3-2-3-3-1v7h-3z"/></svg></a>
+        <a href="#" aria-label="توییتر"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M22 6c-.8.4-1.500.6-2.300.7.800-.5 1.500-1.300 1.800-2.200-.8.500-1.700.8-2.600 1a4 4 0 00-7 3.600C8.500 8.900 5.500 7.300 3.500 4.800c-1 1.800-.5 4 1.200 5.200-.7 0-1.300-.2-1.800-.5 0 2 1.400 3.600 3.200 4-.6.200-1.200.2-1.800.1.500 1.600 2 2.700 3.700 2.800A8 8 0 012 18c1.800 1.100 3.800 1.800 6 1.800 7.300 0 11.400-6.200 11.200-11.700.8-.6 1.400-1.300 1.800-2.100z" fill="currentColor"/></svg></a>
+      </div>
+      <ul class="fnav">
+        <li><a href="#home">صفحه اصلی</a></li>
+        <li><a href="#courses">دوره‌ها</a></li>
+        <li><a href="#why">درباره ما</a></li>
+        <li><a href="#">قوانین و مقررات</a></li>
+        <li><a href="#contact">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="copy">
+      <b>آموزش امروز، موفقیت فردا ...</b>
+      <span>© تمامی حقوق برای EduPlus محفوظ است.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  // mobile menu
+  const burger=$('#burger'), menu=$('#menu');
+  burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+  $$('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+  // search toggle
+  $('#sbtn').onclick=()=>{const b=$('#sbar');b.classList.toggle('open');if(b.classList.contains('open'))b.querySelector('input').focus()};
+
+  // hero dots (auto-advance)
+  const dots=$$('#dots button'); let di=0;
+  const setDot=i=>{dots.forEach((d,k)=>d.classList.toggle('on',k===i));di=i};
+  dots.forEach((d,i)=>d.onclick=()=>setDot(i));
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>setDot((di+1)%dots.length),4500);
+
+  // category scroller (RTL aware)
+  const cl=$('#catList');
+  $('#catR').onclick=()=>cl.scrollBy({left:-300,behavior:'smooth'});
+  $('#catL').onclick=()=>cl.scrollBy({left:300,behavior:'smooth'});
+
+  // cart
+  let n=0; const toast=$('#toast'); let tt;
+  const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+  $$('.add').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('done')){say('این دوره قبلاً به سبد اضافه شده است');return}
+    b.classList.add('done');n++;$('#cartN').textContent=n;say('دوره «'+b.dataset.t+'» به سبد خرید اضافه شد');
+  });
+
+  // testimonials
+  const ts=$$('.t-slide'); let ti=0;
+  const showT=i=>{ti=(i+ts.length)%ts.length;ts.forEach((s,k)=>s.classList.toggle('on',k===ti))};
+  $('#tR').onclick=()=>showT(ti-1); $('#tL').onclick=()=>showT(ti+1);
+  setInterval(()=>showT(ti+1),7000);
+})();
+</script>
+</body>
+</html>
